@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>{{ scheme.title }}</h2>
+    <p><strong>Government:</strong> {{ scheme.government }}</p>
+    <p><strong>Category:</strong> {{ scheme.category.title() }}</p>
+    <p class="muted">{{ scheme.description }}</p>
+    <h3>Document Checklist</h3>
+    <ul>
+        {% for doc in scheme.checklist %}
+        <li>{{ doc }}</li>
+        {% endfor %}
+    </ul>
+    <a class="card-btn" href="{{ scheme.apply_link }}" target="_blank" rel="noopener noreferrer">Apply Now (Official Website)</a>
+    <a class="card-btn secondary" href="/dashboard">Back to Dashboard</a>
+</section>
+{% endblock %}

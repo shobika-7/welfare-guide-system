@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Welfare Assistance</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="auth-bg">
+    <main class="auth-shell">
+        <section class="auth-brand">
+            <p class="auth-kicker">Government Welfare Platform</p>
+            <h1>Welfare Assistance System</h1>
+            <p>Find eligible Tamil Nadu and Central schemes, organize your priorities, and apply with confidence.</p>
+        </section>
+        <section class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="muted">Sign in to continue your scheme application journey.</p>
+            <form method="post" action="/login" class="form-grid">
+                <div>
+                    <label for="phone">Mobile Number</label>
+                    <input id="phone" name="phone" type="text" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required>
+                </div>
+                <button type="submit">Login to Dashboard</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

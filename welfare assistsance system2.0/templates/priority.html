@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="priority-shell">
+    <section class="card">
+        <div class="step-track">
+            <span></span><span class="active"></span><span></span>
+        </div>
+        <h2>Select Your Categories</h2>
+        <p class="muted">Choose the welfare categories you're interested in. Select multiple options to see relevant schemes.</p>
+        <form method="post" action="/priority" id="priority-form">
+            <div class="category-grid">
+                <label class="category-item">
+                    <input type="checkbox" name="categories" value="education" {% if "education" in priorities %}checked{% endif %}>
+                    <div class="category-card">
+                        <span class="category-emoji">📚</span>
+                        <span class="category-title">Education</span>
+                    </div>
+                </label>
+                <label class="category-item">
+                    <input type="checkbox" name="categories" value="housing" {% if "housing" in priorities %}checked{% endif %}>
+                    <div class="category-card">
+                        <span class="category-emoji">🏠</span>
+                        <span class="category-title">Housing</span>
+                    </div>
+                </label>
+                <label class="category-item">
+                    <input type="checkbox" name="categories" value="senior citizen" {% if "senior citizen" in priorities %}checked{% endif %}>
+                    <div class="category-card">
+                        <span class="category-emoji">🧓</span>
+                        <span class="category-title">Senior Citizen</span>
+                    </div>
+                </label>
+                <label class="category-item">
+                    <input type="checkbox" name="categories" value="single parenting" {% if "single parenting" in priorities %}checked{% endif %}>
+                    <div class="category-card">
+                        <span class="category-emoji">👩‍👧</span>
+                        <span class="category-title">Single Parenting</span>
+                    </div>
+                </label>
+                <label class="category-item">
+                    <input type="checkbox" name="categories" value="employment" {% if "employment" in priorities %}checked{% endif %}>
+                    <div class="category-card">
+                        <span class="category-emoji">💼</span>
+                        <span class="category-title">Employment</span>
+                    </div>
+                </label>
+            </div>
+            <button type="submit">Continue to Dashboard</button>
+        </form>
+    </section>
+</section>
+
+<style>
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.category-item {
+    cursor: pointer;
+}
+
+.category-item input[type="checkbox"] {
+    display: none;
+}
+
+.category-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.category-item input[type="checkbox"]:checked + .category-card {
+    border-color: #007bff;
+    background: #f8f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.category-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.category-title {
+    font-weight: 600;
+    color: #333;
+}
+</style>
+{% endblock %}

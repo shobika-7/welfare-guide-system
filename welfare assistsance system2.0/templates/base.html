@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Welfare Assistance</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-brand">
+            <h1>Welfare Assistance System</h1>
+            <p class="topbar-quote">"Right support, at the right time."</p>
+        </div>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/priority">Priority</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+    <main class="container">{% block content %}{% endblock %}</main>
+    <script src="/static/script.js"></script>
+</body>
+</html>

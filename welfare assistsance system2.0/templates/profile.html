@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="profile-shell">
+    <section class="card profile-card">
+        <div class="profile-head">
+            <h2>User Profile</h2>
+            <span class="pill">Step 1 of 3</span>
+        </div>
+        <p class="muted">Keep your details updated. We use this to show more accurate scheme recommendations.</p>
+        <form method="post" action="/profile" class="form-grid two-col profile-grid">
+            <div class="profile-field-card">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" value="{{ profile.get('name', '') }}" required>
+            </div>
+            <div class="profile-field-card">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="1" max="120" value="{{ profile.get('age', '') }}" required>
+            </div>
+            <div class="profile-field-card">
+                <label for="education_qualification">Education Qualification</label>
+                <select id="education_qualification" name="education_qualification" required>
+                    {% for option in education_options %}
+                    <option value="{{ option }}" {% if profile.get('education_qualification') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="profile-field-card">
+                <label for="employment_type">Employment Type</label>
+                <select id="employment_type" name="employment_type" required>
+                    {% for option in employment_options %}
+                    <option value="{{ option }}" {% if profile.get('employment_type') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="profile-field-card full-width">
+                <label for="caste">Caste</label>
+                <select id="caste" name="caste" required>
+                    {% for option in caste_options %}
+                    <option value="{{ option }}" {% if profile.get('caste') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="full-width" type="submit">Save and Continue</button>
+        </form>
+    </section>
+</section>
+{% endblock %}

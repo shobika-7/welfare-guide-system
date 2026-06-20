@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card hero-card">
+    <div class="row-space">
+        <h2>💰 Savings and Wealth Schemes</h2>
+        <span class="pill">{{ items | length }} investment options</span>
+    </div>
+    <p class="muted">Secure your future with government-backed investment options for money and gold savings.</p>
+</section>
+
+<section class="card">
+    <div class="wealth-categories">
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">All Schemes</button>
+            <button class="tab-btn" data-category="money">Money Investment</button>
+            <button class="tab-btn" data-category="gold">Gold Investment</button>
+        </div>
+    </div>
+    
+    <div class="quote-section">
+        <div class="quote-container">
+            <div class="quote-icon">💡</div>
+            <div class="quote-content">
+                <p class="quote-text" id="quote-text">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+                <p class="quote-author" id="quote-author">- Chinese Proverb</p>
+            </div>
+        </div>
+        <button class="new-quote-btn" onclick="loadNewQuote()">
+            <span class="quote-icon">🔄</span>
+            New Quote
+        </button>
+    </div>
+</section>
+    
+    <div class="scheme-grid enhanced-grid">
+        {% for item in items %}
+        <article class="scheme-card wealth-card" data-type="{{ item.type }}">
+            <div class="scheme-top">
+                <span class="chip {{ 'money-chip' if item.type == 'Money Investment' else 'gold-chip' }}">
+                    {{ '💵' if item.type == 'Money Investment' else '🏆' }}
+                    {{ item.type }}
+                </span>
+                <span class="chip ghost">Government Backed</span>
+            </div>
+            <div class="card-content">
+                <h4>{{ item.title }}</h4>
+                <p class="muted">{{ item.description }}</p>
+                <div class="investment-highlights">
+                    {% if item.type == 'Money Investment' %}
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🔒</span>
+                            <span class="highlight-text">Safe & Secure</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">📈</span>
+                            <span class="highlight-text">Fixed Returns</span>
+                        </div>
+                    {% else %}
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🥇</span>
+                            <span class="highlight-text">Digital Gold</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">📊</span>
+                            <span class="highlight-text">Market Linked</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="{{ item.apply_link }}" target="_blank" rel="noopener noreferrer" class="card-btn primary-btn">
+                    <span class="btn-icon">📋</span>
+                    Know More
+                </a>
+                <button class="card-btn secondary-btn" onclick="showDetails('{{ item.title }}')">
+                    <span class="btn-icon">ℹ️</span>
+                    Details
+                </button>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<div id="details-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Scheme Details</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="modal-details"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+}
+
+.hero-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.wealth-categories {
+    margin-bottom: 2rem;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    background: #f8f9ff;
+}
+
+.tab-btn:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.enhanced-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.wealth-card {
+    transition: all 0.3s ease;
+    border: 2px solid #e0e0e0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.wealth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: #007bff;
+}
+
+.money-chip {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+}
+
+.gold-chip {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: white;
+}
+
+.card-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.investment-highlights {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #f8f9fa;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    border: 1px solid #e9ecef;
+}
+
+.highlight-icon {
+    font-size: 1.2rem;
+}
+
+.highlight-text {
+    font-weight: 600;
+    color: #495057;
+}
+
+.card-actions {
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    flex: 1;
+}
+
+.secondary-btn {
+    background: #f8f9fa;
+    color: #495057;
+    border: 1px solid #e9ecef;
+}
+
+.btn-icon {
+    margin-right: 0.5rem;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.quote-section {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.quote-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 0 auto;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.quote-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.quote-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.quote-author {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.new-quote-btn {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(40, 169, 225, 0.2);
+}
+
+.new-quote-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 169, 225, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .enhanced-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .investment-highlights {
+        flex-direction: column;
+    }
+    
+    .card-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+function showDetails(title) {
+    const modal = document.getElementById('details-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDetails = document.getElementById('modal-details');
+    
+    modalTitle.textContent = title;
+    modalDetails.innerHTML = `
+        <div class="detail-section">
+            <h4>📋 Application Process</h4>
+            <ol>
+                <li>Visit the official website</li>
+                <li>Fill out the application form</li>
+                <li>Submit required documents</li>
+                <li>Await verification and approval</li>
+                <li>Start your investment journey</li>
+            </ol>
+        </div>
+        <div class="detail-section">
+            <h4>📞 Support</h4>
+            <p>For any queries, contact the official helpline or visit the nearest government office.</p>
+        </div>
+        <div class="detail-section">
+            <h4>⚠️ Important Notes</h4>
+            <ul>
+                <li>Read all terms and conditions carefully</li>
+                <li>Ensure all documents are valid and up-to-date</li>
+                <li>Keep copies of all submitted documents</li>
+            </ul>
+        </div>
+    `;
+    
+    modal.classList.remove('hidden');
+}
+
+function closeModal() {
+    document.getElementById('details-modal').classList.add('hidden');
+}
+
+// Quotes array
+const quotes = [
+    { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+    { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin" },
+    { text: "Don't save what is left after spending; spend what is left after saving.", author: "Warren Buffett" },
+    { text: "The stock market is a device for transferring money from the impatient to the patient.", author: "Warren Buffett" },
+    { text: "Someone's sitting in the shade today because someone planted a tree a long time ago.", author: "Warren Buffett" },
+    { text: "The four most dangerous words in investing are: 'This time it's different.'", author: "Peter Lynch" },
+    { text: "In the business world, the rearview mirror is always clearer than the windshield.", author: "Warren Buffett" },
+    { text: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1.", author: "Warren Buffett" },
+    { text: "Know what you own, and know why you own it.", author: "Peter Lynch" },
+    { text: "A penny saved is a penny earned.", author: "Benjamin Franklin" },
+    { text: "The individual investor should act consistently as an investor and not as a speculator.", author: "Benjamin Graham" },
+    { text: "Wide diversification is only required when investors do not understand what they are doing.", author: "Warren Buffett" },
+    { text: "Money is only a tool. It will take you wherever you wish, but it will not replace you as the driver.", author: "Zig Ziglar" }
+];
+
+// Load new quote function
+function loadNewQuote() {
+    const quoteText = document.getElementById('quote-text');
+    const quoteAuthor = document.getElementById('quote-author');
+    
+    // Get random quote
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    
+    // Add fade out effect
+    const quoteContainer = document.querySelector('.quote-content');
+    quoteContainer.style.opacity = '0';
+    
+    // Update quote after fade out
+    setTimeout(() => {
+        quoteText.textContent = randomQuote.text;
+        quoteAuthor.textContent = `- ${randomQuote.author}`;
+        
+        // Fade in effect
+        quoteContainer.style.opacity = '1';
+    }, 300);
+}
+
+// Tab functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.wealth-card');
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.dataset.category;
+            
+            // Update active tab
+            tabBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else if (category === 'money' && card.dataset.type === 'Money Investment') {
+                    card.style.display = 'block';
+                } else if (category === 'gold' && card.dataset.type === 'Gold Investment') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}
